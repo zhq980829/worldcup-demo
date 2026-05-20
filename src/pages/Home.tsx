@@ -1,0 +1,116 @@
+import type { ReactNode } from "react";
+import { ChevronLeft, Menu, VolumeX, Wrench, Orbit, Image, Languages, Sparkles, Plus, Mic } from "lucide-react";
+import WorldCupEntryCard from "@/components/WorldCupEntryCard";
+
+function SuggestCard(props: { tag?: string; tagTone?: "hot" | "ai" | "tool"; text: string }) {
+  const tone = props.tagTone ?? "ai";
+  const tagClass =
+    tone === "hot"
+      ? "bg-rose-500 text-white"
+      : tone === "tool"
+        ? "bg-blue-600 text-white"
+        : "bg-sky-600 text-white";
+
+  return (
+    <button
+      type="button"
+      className="relative w-full rounded-2xl border border-zinc-200 bg-white px-4 py-4 text-left shadow-sm transition active:scale-[0.99]"
+    >
+      {props.tag ? (
+        <span className={`absolute right-3 top-3 rounded-full px-2 py-1 text-[11px] font-semibold ${tagClass}`}>
+          {props.tag}
+        </span>
+      ) : null}
+      <div className="pr-12 text-sm font-semibold leading-6 text-zinc-900">{props.text}</div>
+    </button>
+  );
+}
+
+function QuickTool(props: { icon: ReactNode; label: string }) {
+  return (
+    <button
+      type="button"
+      className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 shadow-sm active:scale-[0.99]"
+    >
+      <span className="text-zinc-500">{props.icon}</span>
+      {props.label}
+    </button>
+  );
+}
+
+export default function Home() {
+  return (
+    <div className="min-h-dvh bg-zinc-50">
+      <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col">
+        <header className="flex items-center justify-between px-4 pb-2 pt-5">
+          <div className="flex items-center gap-2">
+            <button type="button" className="rounded-full p-2 text-zinc-800 active:bg-zinc-100">
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <div className="text-lg font-semibold tracking-tight text-zinc-900">Seekee</div>
+          </div>
+          <div className="flex items-center gap-1">
+            <button type="button" className="rounded-full p-2 text-zinc-800 active:bg-zinc-100">
+              <VolumeX className="h-5 w-5" />
+            </button>
+            <button type="button" className="rounded-full p-2 text-zinc-800 active:bg-zinc-100">
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
+        </header>
+
+        <main className="flex-1 px-4 pb-28">
+          <div className="pb-4 pt-14 text-center text-xl font-semibold text-zinc-300">Hi, How can I help you?</div>
+
+          <div className="mt-6 space-y-3">
+            <WorldCupEntryCard />
+
+            <SuggestCard tag="AI Tool" tagTone="tool" text="test" />
+            <SuggestCard tag="hot" tagTone="hot" text="Please recommend the popular TV series." />
+            <SuggestCard tag="AI" tagTone="ai" text="Which team is more likely to win the USA–Mexico World Cup?" />
+          </div>
+        </main>
+
+        <div className="pointer-events-none fixed bottom-28 left-1/2 w-full max-w-[430px] -translate-x-1/2 px-4">
+          <div className="pointer-events-auto ml-auto flex w-fit flex-col gap-3">
+            <button
+              type="button"
+              className="grid h-14 w-14 place-items-center rounded-full bg-rose-400 text-white shadow-lg active:scale-[0.99]"
+            >
+              <Wrench className="h-6 w-6" />
+            </button>
+            <button
+              type="button"
+              className="grid h-14 w-14 place-items-center rounded-full bg-sky-500 text-white shadow-lg active:scale-[0.99]"
+            >
+              <Orbit className="h-6 w-6" />
+            </button>
+          </div>
+        </div>
+
+        <footer className="fixed bottom-0 left-1/2 w-full max-w-[430px] -translate-x-1/2 border-t border-zinc-200 bg-white/92 backdrop-blur">
+          <div className="flex items-center gap-2 overflow-x-auto px-4 pb-3 pt-3">
+            <QuickTool icon={<Image className="h-4 w-4" />} label="AI Image Generation" />
+            <QuickTool icon={<Languages className="h-4 w-4" />} label="AI Translation" />
+            <QuickTool icon={<Sparkles className="h-4 w-4" />} label="AI Answer" />
+          </div>
+          <div className="px-4 pb-4">
+            <div className="flex items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-3 py-3 shadow-sm">
+              <input
+                className="w-full bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none"
+                placeholder="Ask me anything..."
+              />
+              <button type="button" className="rounded-full p-2 text-zinc-500 active:bg-zinc-100">
+                <Plus className="h-5 w-5" />
+              </button>
+              <button type="button" className="rounded-full p-2 text-zinc-500 active:bg-zinc-100">
+                <Mic className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="pt-2 text-center text-[11px] text-zinc-400">Content Generated by AI</div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  );
+}
