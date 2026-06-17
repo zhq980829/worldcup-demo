@@ -1,4 +1,5 @@
-import type { MatchRound, Player } from "@/utils/worldcupData";
+import { describeTactics } from "@/utils/worldcupData";
+import type { MatchRound, Player, TacticSettings } from "@/utils/worldcupData";
 
 export type MatchEventType = "chance" | "save" | "goal" | "card" | "sub";
 
@@ -72,6 +73,7 @@ export function simulateMatch(args: {
   round: MatchRound;
   homeLineup: Player[];
   awayStrength: number;
+  tactics: TacticSettings;
 }) {
   const seed = hashStringToSeed(args.seedKey);
   const rng = mulberry32(seed);
@@ -80,10 +82,14 @@ export function simulateMatch(args: {
   const awayStrength = args.awayStrength;
   const bias = clamp((homeStrength - awayStrength) / 20, -0.35, 0.35);
   const tension = roundTension(args.round.id);
+  const attackTilt = (args.tactics.attack - 50) / 50;
+  const possessionTilt = (args.tactics.possession - 50) / 50;
+  const pressTilt = (args.tactics.press - 50) / 50;
+  const tacticProfile = describeTactics(args.tactics);
 
   const baseGoals = 2.4 / tension;
-  const expectedHome = clamp(baseGoals * (0.5 + bias), 0.2, 2.6);
-  const expectedAway = clamp(baseGoals * (0.5 - bias), 0.2, 2.6);
+  const expectedHome = clamp(baseGoals * (0.5 + bias) + attackTilt * 0.42 + pressTilt * 0.14 - Math.max(0, -possessionTilt) * 0.08, 0.2, 3.2);
+  const expectedAway = clamp(baseGoals * (0.5 - bias) + Math.max(0, attackTilt) * 0.16 + Math.max(0, pressTilt) * 0.18 - Math.max(0, -attackTilt) * 0.2, 0.2, 3.0);
 
   const homeGoals = clamp(Math.round(expectedHome + (rng() - 0.5) * 1.4), 0, 5);
   const awayGoals = clamp(Math.round(expectedAway + (rng() - 0.5) * 1.4), 0, 5);
@@ -185,14 +191,14 @@ export function simulateMatch(args: {
     events.push({
       minute,
       type: "sub",
-      text: `${minute}' 临场调整，${args.homeName} 做出换人尝试，节奏更快了。`,
+      text: `${minute}' 临场调整，${args.homeName} 延续“${tacticProfile.name}”思路，节奏和站位都开始变化。`,
       homeScore: hs,
       awayScore: as,
     });
   }
 
   const mvp = pickMvp(rng, args.homeLineup, hs);
-  const stats = buildStats(rng, bias, tension, hs, as);
+  const stats = buildStats(rng, bias, tension, hs, as, args.tactics);
 
   const summary = [
     `${args.round.name}｜终场 ${args.homeName} ${hs}-${as} ${args.awayName}`,
@@ -225,15 +231,19 @@ function pickMvp(rng: () => number, lineup: Player[], homeGoals: number) {
   return lineup[lineup.length - 1];
 }
 
-function buildStats(rng: () => number, bias: number, tension: number, hs: number, as: number): MatchStats {
+function buildStats(rng: () => number, bias: number, tension: number, hs: number, as: number, tactics: TacticSettings): MatchStats {
+  const attackTilt = (tactics.attack - 50) / 50;
+  const possessionTilt = (tactics.possession - 50) / 50;
+  const pressTilt = (tactics.press - 50) / 50;
   const baseShots = clamp(12 + (rng() - 0.5) * 6, 7, 22);
-  const homeShots = clamp(Math.round(baseShots + bias * 6 + (rng() - 0.5) * 4), 6, 26);
-  const awayShots = clamp(Math.round(baseShots - bias * 6 + (rng() - 0.5) * 4), 6, 26);
+  const directBoost = Math.max(0, -possessionTilt) * 2;
+  const homeShots = clamp(Math.round(baseShots + bias * 6 + attackTilt * 4 + directBoost + (rng() - 0.5) * 4), 6, 28);
+  const awayShots = clamp(Math.round(baseShots - bias * 6 + Math.max(0, pressTilt) * 2 + Math.max(0, attackTilt) * 1.5 + (rng() - 0.5) * 4), 6, 28);
 
   const homeSot = clamp(Math.round(homeShots * (0.32 + rng() * 0.18)), 1, homeShots);
   const awaySot = clamp(Math.round(awayShots * (0.32 + rng() * 0.18)), 1, awayShots);
 
-  const foulBase = 10 + Math.round((tension - 1) * 6);
+  const foulBase = 10 + Math.round((tension - 1) * 6) + Math.round(Math.max(0, pressTilt) * 4);
   const homeFouls = clamp(Math.round(foulBase + (rng() - 0.5) * 6), 6, 24);
   const awayFouls = clamp(Math.round(foulBase + (rng() - 0.5) * 6), 6, 24);
 
@@ -242,20 +252,20 @@ function buildStats(rng: () => number, bias: number, tension: number, hs: number
   const homeRed = rng() < 0.08 * tension ? 1 : 0;
   const awayRed = rng() < 0.08 * tension ? 1 : 0;
 
-  const homeCorners = clamp(Math.round(3 + rng() * 6 + bias * 2), 0, 12);
+  const homeCorners = clamp(Math.round(3 + rng() * 6 + bias * 2 + attackTilt * 2), 0, 14);
   const awayCorners = clamp(Math.round(3 + rng() * 6 - bias * 2), 0, 12);
 
-  const homeOffsides = clamp(Math.round(rng() * 4 + (hs > as ? 1 : 0)), 0, 8);
+  const homeOffsides = clamp(Math.round(rng() * 4 + (hs > as ? 1 : 0) + Math.max(0, attackTilt) * 2), 0, 9);
   const awayOffsides = clamp(Math.round(rng() * 4 + (as > hs ? 1 : 0)), 0, 8);
 
-  const homePoss = clamp(Math.round(50 + bias * 14 + (rng() - 0.5) * 10), 35, 65);
+  const homePoss = clamp(Math.round(50 + bias * 14 + possessionTilt * 13 + (rng() - 0.5) * 10), 30, 70);
   const awayPoss = 100 - homePoss;
 
-  const passBase = 430 + Math.round((homePoss - 50) * 6);
-  const homePasses = clamp(Math.round(passBase + (rng() - 0.5) * 80), 260, 780);
+  const passBase = 430 + Math.round((homePoss - 50) * 7) + Math.round(Math.max(0, possessionTilt) * 90);
+  const homePasses = clamp(Math.round(passBase + (rng() - 0.5) * 80), 240, 840);
   const awayPasses = clamp(Math.round(860 - homePasses + (rng() - 0.5) * 60), 260, 780);
 
-  const homeAcc = clamp(Math.round(78 + (homePoss - 50) * 0.35 + rng() * 8), 70, 92);
+  const homeAcc = clamp(Math.round(78 + (homePoss - 50) * 0.35 + possessionTilt * 4 - Math.max(0, pressTilt) * 1.5 + rng() * 8), 68, 94);
   const awayAcc = clamp(Math.round(78 + (awayPoss - 50) * 0.35 + rng() * 8), 70, 92);
 
   return {

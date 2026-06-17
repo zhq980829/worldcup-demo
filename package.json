@@ -8,7 +8,13 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "check": "tsc -b --noEmit"
+    "check": "tsc -b --noEmit",
+    "check:gemini": "node scripts/check-gemini.mjs",
+    "check:cloudflare-image": "node scripts/check-cloudflare-image.mjs",
+    "deploy": "vercel",
+    "deploy:prod": "vercel --prod",
+    "resolve:avatars": "node scripts/resolve-player-avatar-sources.mjs",
+    "sync:avatars": "node scripts/sync-player-avatars.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

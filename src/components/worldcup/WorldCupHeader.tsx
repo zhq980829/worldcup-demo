@@ -1,15 +1,18 @@
 import { ChevronLeft, Trophy } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-export type Step = 1 | 2 | 3 | 4;
+export type Step = 1 | 2 | 3;
 
-function StepPill(props: { idx: Step; current: Step; label: string }) {
+function StepPill(props: { idx: Step; current: Step; label: string; disabled?: boolean; onClick: (step: Step) => void }) {
   const active = props.idx === props.current;
   const done = props.idx < props.current;
   return (
-    <div
+    <button
+      type="button"
+      onClick={() => props.onClick(props.idx)}
+      disabled={props.disabled}
       className={[
-        "inline-flex items-center gap-2 rounded-full py-1.5 text-xs font-semibold ring-1",
+        "inline-flex items-center gap-2 rounded-full py-1.5 text-xs font-semibold ring-1 transition active:scale-[0.99] disabled:opacity-45",
         active
           ? "bg-emerald-600 text-white ring-emerald-600"
           : done
@@ -27,11 +30,11 @@ function StepPill(props: { idx: Step; current: Step; label: string }) {
         {props.idx}
       </span>
       {active ? props.label : null}
-    </div>
+    </button>
   );
 }
 
-export default function WorldCupHeader(props: { step: Step }) {
+export default function WorldCupHeader(props: { step: Step; canOpenMatch: boolean; onStepClick: (step: Step) => void }) {
   const navigate = useNavigate();
 
   return (
@@ -47,10 +50,9 @@ export default function WorldCupHeader(props: { step: Step }) {
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <StepPill idx={1} current={props.step} label="选择对战" />
-        <StepPill idx={2} current={props.step} label="选择阵型" />
-        <StepPill idx={3} current={props.step} label="选择球员" />
-        <StepPill idx={4} current={props.step} label="比赛输出" />
+        <StepPill idx={1} current={props.step} label="选择比赛" onClick={props.onStepClick} />
+        <StepPill idx={2} current={props.step} label="选择球员" onClick={props.onStepClick} />
+        <StepPill idx={3} current={props.step} label="比赛输出" disabled={!props.canOpenMatch} onClick={props.onStepClick} />
       </div>
     </header>
   );

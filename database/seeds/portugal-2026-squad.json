@@ -1,0 +1,47 @@
+{
+  "source": {
+    "provider": "manual_seed",
+    "source_name": "FourFourTwo Portugal World Cup 2026 squad",
+    "source_url": "https://www.fourfourtwo.com/team/portugal-world-cup-2026-squad",
+    "source_updated_at": "2026-05-19T00:00:00Z",
+    "notes": "27-player preliminary Portugal squad. One goalkeeper expected to be trimmed before final 26-player registration."
+  },
+  "team": {
+    "id": "team-por",
+    "code": "POR",
+    "name": "Portugal",
+    "country_code": "POR",
+    "flag": "PT"
+  },
+  "competition": "FIFA World Cup 2026",
+  "season": "2026",
+  "players": [
+    { "id": "por-diogo-costa", "name": "Diogo Costa", "position": "GK", "club_name": "Porto", "rating": 88, "squad_status": "preliminary" },
+    { "id": "por-jose-sa", "name": "Jose Sa", "position": "GK", "club_name": "Wolverhampton Wanderers", "rating": 82, "squad_status": "preliminary" },
+    { "id": "por-rui-silva", "name": "Rui Silva", "position": "GK", "club_name": "Sporting CP", "rating": 80, "squad_status": "preliminary" },
+    { "id": "por-ricardo-velho", "name": "Ricardo Velho", "position": "GK", "club_name": "Genclerbirligi", "rating": 78, "squad_status": "preliminary" },
+    { "id": "por-ruben-dias", "name": "Ruben Dias", "position": "CB", "club_name": "Manchester City", "rating": 90, "squad_status": "preliminary" },
+    { "id": "por-joao-cancelo", "name": "Joao Cancelo", "position": "RB", "club_name": "Barcelona", "rating": 87, "squad_status": "preliminary" },
+    { "id": "por-nelson-semedo", "name": "Nelson Semedo", "position": "RB", "club_name": "Fenerbahce", "rating": 81, "squad_status": "preliminary" },
+    { "id": "por-nuno-mendes", "name": "Nuno Mendes", "position": "LB", "club_name": "Paris Saint-Germain", "rating": 88, "squad_status": "preliminary" },
+    { "id": "por-diogo-dalot", "name": "Diogo Dalot", "position": "RB", "club_name": "Manchester United", "rating": 83, "squad_status": "preliminary" },
+    { "id": "por-goncalo-inacio", "name": "Goncalo Inacio", "position": "CB", "club_name": "Sporting CP", "rating": 84, "squad_status": "preliminary" },
+    { "id": "por-renato-veiga", "name": "Renato Veiga", "position": "CB", "club_name": "Villarreal", "rating": 80, "squad_status": "preliminary" },
+    { "id": "por-tomas-araujo", "name": "Tomas Araujo", "position": "CB", "club_name": "Benfica", "rating": 79, "squad_status": "preliminary" },
+    { "id": "por-bernardo-silva", "name": "Bernardo Silva", "position": "AM", "club_name": "Manchester City", "rating": 89, "squad_status": "preliminary" },
+    { "id": "por-bruno-fernandes", "name": "Bruno Fernandes", "position": "CAM", "club_name": "Manchester United", "rating": 90, "squad_status": "preliminary" },
+    { "id": "por-ruben-neves", "name": "Ruben Neves", "position": "DM", "club_name": "Al-Hilal", "rating": 83, "squad_status": "preliminary" },
+    { "id": "por-vitinha", "name": "Vitinha", "position": "CM", "club_name": "Paris Saint-Germain", "rating": 89, "squad_status": "preliminary" },
+    { "id": "por-joao-neves", "name": "Joao Neves", "position": "CM", "club_name": "Paris Saint-Germain", "rating": 86, "squad_status": "preliminary" },
+    { "id": "por-matheus-nunes", "name": "Matheus Nunes", "position": "CM", "club_name": "Manchester City", "rating": 83, "squad_status": "preliminary" },
+    { "id": "por-francisco-trincao", "name": "Francisco Trincao", "position": "AM", "club_name": "Sporting CP", "rating": 82, "squad_status": "preliminary" },
+    { "id": "por-samu-costa", "name": "Samu Costa", "position": "DM", "club_name": "Mallorca", "rating": 80, "squad_status": "preliminary" },
+    { "id": "por-cristiano-ronaldo", "name": "Cristiano Ronaldo", "position": "ST", "club_name": "Al-Nassr", "rating": 89, "squad_status": "preliminary" },
+    { "id": "por-joao-felix", "name": "Joao Felix", "position": "AM", "club_name": "Al-Nassr", "rating": 84, "squad_status": "preliminary" },
+    { "id": "por-rafael-leao", "name": "Rafael Leao", "position": "LW", "club_name": "Milan", "rating": 87, "squad_status": "preliminary" },
+    { "id": "por-goncalo-guedes", "name": "Goncalo Guedes", "position": "LW", "club_name": "Real Sociedad", "rating": 81, "squad_status": "preliminary" },
+    { "id": "por-goncalo-ramos", "name": "Goncalo Ramos", "position": "ST", "club_name": "Paris Saint-Germain", "rating": 84, "squad_status": "preliminary" },
+    { "id": "por-pedro-neto", "name": "Pedro Neto", "position": "RW", "club_name": "Chelsea", "rating": 84, "squad_status": "preliminary" },
+    { "id": "por-francisco-conceicao", "name": "Francisco Conceicao", "position": "RW", "club_name": "Juventus", "rating": 83, "squad_status": "preliminary" }
+  ]
+}

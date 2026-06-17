@@ -11,7 +11,7 @@ export default function SelectField(props: {
       <div className="mb-1.5 text-xs font-semibold text-zinc-600">{props.label}</div>
       <div className="relative">
         <select
-          className="h-11 w-full appearance-none rounded-xl border border-zinc-200 bg-white px-3 pr-10 text-sm font-semibold text-zinc-900 shadow-sm outline-none transition focus:border-zinc-300"
+          className="h-10 w-full appearance-none rounded-xl border border-zinc-200 bg-white px-3 pr-10 text-sm font-semibold text-zinc-900 shadow-sm outline-none transition focus:border-zinc-300"
           value={props.value}
           onChange={(e) => props.onChange(e.target.value)}
         >
@@ -28,4 +28,3 @@ export default function SelectField(props: {
     </label>
   );
 }
-

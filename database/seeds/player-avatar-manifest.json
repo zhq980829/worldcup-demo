@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-06-12T06:00:53.513Z",
+  "players": [
+    {
+      "id": "por-diogo-costa",
+      "avatarUrl": "/player-avatars/raw/por-diogo-costa.jpg",
+      "avatarCutoutPath": "/player-avatars/cutouts/por-diogo-costa.svg",
+      "avatarSource": "https://en.wikipedia.org/wiki/Diogo_Costa",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "<a href=\"//commons.wikimedia.org/wiki/User:YantsImages\" title=\"User:YantsImages\">YantsImages</a>",
+      "attribution": "<span class=\"int-own-work\" lang=\"en\">Own work</span>"
+    },
+    {
+      "id": "por-ricardo-velho",
+      "avatarUrl": "/player-avatars/raw/por-ricardo-velho.jpg",
+      "avatarCutoutPath": "/player-avatars/cutouts/por-ricardo-velho.svg",
+      "avatarSource": "https://en.wikipedia.org/wiki/Ricardo_Velho",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "<a href=\"//commons.wikimedia.org/wiki/User:Berlination\" title=\"User:Berlination\">Bryan Berlin</a>",
+      "attribution": "<span class=\"int-own-work\" lang=\"en\">Own work</span>"
+    }
+  ]
+}

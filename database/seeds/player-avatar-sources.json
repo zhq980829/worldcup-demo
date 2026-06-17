@@ -1,0 +1,148 @@
+{
+  "notes": "Auto-resolved from Wikipedia/Wikimedia page thumbnails where available. Verify license before production use, or replace with Sportmonks/API-Football/internal licensed assets.",
+  "players": [
+    {
+      "id": "por-diogo-costa",
+      "avatar_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Portugal_national_football_team_0866_%28Diogo_Costa%29.jpg",
+      "source": "https://en.wikipedia.org/wiki/Diogo_Costa",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "<a href=\"//commons.wikimedia.org/wiki/User:YantsImages\" title=\"User:YantsImages\">YantsImages</a>",
+      "attribution": "<span class=\"int-own-work\" lang=\"en\">Own work</span>"
+    },
+    {
+      "id": "por-jose-sa",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-rui-silva",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-ricardo-velho",
+      "avatar_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Ricardo_Velho_USMNT_v_Portugal_Mar_31_2026-9.jpg/500px-Ricardo_Velho_USMNT_v_Portugal_Mar_31_2026-9.jpg",
+      "source": "https://en.wikipedia.org/wiki/Ricardo_Velho",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "<a href=\"//commons.wikimedia.org/wiki/User:Berlination\" title=\"User:Berlination\">Bryan Berlin</a>",
+      "attribution": "<span class=\"int-own-work\" lang=\"en\">Own work</span>"
+    },
+    {
+      "id": "por-ruben-dias",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-joao-cancelo",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-nelson-semedo",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-nuno-mendes",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-diogo-dalot",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-goncalo-inacio",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-renato-veiga",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-tomas-araujo",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-bernardo-silva",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-bruno-fernandes",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-ruben-neves",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-vitinha",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-joao-neves",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-matheus-nunes",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-francisco-trincao",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-samu-costa",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-cristiano-ronaldo",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-joao-felix",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-rafael-leao",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-goncalo-guedes",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-goncalo-ramos",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-pedro-neto",
+      "avatar_url": "",
+      "source": ""
+    },
+    {
+      "id": "por-francisco-conceicao",
+      "avatar_url": "",
+      "source": ""
+    }
+  ]
+}

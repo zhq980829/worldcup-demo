@@ -10,6 +10,10 @@ function rowsForFormation(id: Formation["id"]) {
     "442": [["ST1", "ST2"], ["LM", "LCM", "RCM", "RM"], ["LB", "LCB", "RCB", "RB"], ["GK"]],
     "352": [["ST1", "ST2"], ["LWB", "LCM", "CM", "RCM", "RWB"], ["LCB", "CB", "RCB"], ["GK"]],
     "4231": [["ST"], ["LAM", "CAM", "RAM"], ["LDM", "RDM"], ["LB", "LCB", "RCB", "RB"], ["GK"]],
+    "343": [["LW", "ST", "RW"], ["LM", "LCM", "RCM", "RM"], ["LCB", "CB", "RCB"], ["GK"]],
+    "4141": [["ST"], ["LM", "LCM", "RCM", "RM"], ["DM"], ["LB", "LCB", "RCB", "RB"], ["GK"]],
+    "451": [["ST"], ["LM", "LCM", "CM", "RCM", "RM"], ["LB", "LCB", "RCB", "RB"], ["GK"]],
+    "541": [["ST"], ["LM", "LCM", "RCM", "RM"], ["LB", "LCB", "CB", "RCB", "RB"], ["GK"]],
   };
   return map[id];
 }
@@ -30,6 +34,35 @@ function avatarTone(seed: string) {
     "from-lime-300 to-lime-500",
   ];
   return tones[s % tones.length];
+}
+
+function playerAvatarSrc(player: Player) {
+  return player.avatarCutoutPath || player.avatarUrl || "";
+}
+
+function PlayerAvatar(props: { player: Player; size: "sm" | "md" | "lg" }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const src = imageFailed ? "" : playerAvatarSrc(props.player);
+  const sizeClass = props.size === "lg" ? "h-10 w-10" : props.size === "md" ? "h-7 w-7" : "h-6 w-6";
+  const textClass = props.size === "lg" ? "text-xs" : "text-[10px]";
+
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt={props.player.name}
+        className={[sizeClass, "shrink-0 rounded-full bg-emerald-100 object-cover object-top ring-1 ring-white/20"].join(" ")}
+        loading="lazy"
+        onError={() => setImageFailed(true)}
+      />
+    );
+  }
+
+  return (
+    <div className={[sizeClass, "grid shrink-0 place-items-center rounded-full bg-gradient-to-br font-black text-emerald-950 ring-1 ring-white/16", textClass, avatarTone(props.player.name)].join(" ")}>
+      {initials(props.player.name)}
+    </div>
+  );
 }
 
 export default function LineupPitch(props: {
@@ -91,8 +124,8 @@ export default function LineupPitch(props: {
   }
 
   return (
-    <div className="rounded-3xl border border-emerald-400/20 bg-gradient-to-b from-emerald-700 to-emerald-950 p-4 shadow-[0_28px_70px_-46px_rgba(5,150,105,0.95)]">
-      <div className="mb-3 flex items-center justify-between">
+    <div className="flex h-full min-h-0 flex-col rounded-3xl border border-emerald-400/20 bg-gradient-to-b from-emerald-700 to-emerald-950 p-3 shadow-[0_28px_70px_-46px_rgba(5,150,105,0.95)]">
+      <div className="mb-2 flex shrink-0 items-center justify-between">
         <div className="text-sm font-semibold text-emerald-50">阵容沙盘</div>
         <div className="flex items-center gap-2">
           <div className="text-xs font-semibold text-emerald-100/80">
@@ -113,13 +146,13 @@ export default function LineupPitch(props: {
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-2xl bg-emerald-950/35 p-4 ring-1 ring-white/10">
+      <div className="relative shrink-0 overflow-hidden rounded-2xl bg-emerald-950/35 p-3 ring-1 ring-white/10">
         <div className="pointer-events-none absolute inset-0 opacity-40 [background:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.18)_1px,transparent_0)_0_0/14px_14px]" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/25" />
 
-        <div className="relative space-y-3">
+        <div className="relative space-y-2">
           {rows.map((row, idx) => (
-            <div key={idx} className="flex items-center justify-center gap-2">
+            <div key={idx} className="flex items-center justify-center gap-1.5">
               {row.map((slot) => {
                 const selected = playersById.get(props.lineup[slot] ?? "");
                 const isDrop = dropSlot === slot;
@@ -151,7 +184,7 @@ export default function LineupPitch(props: {
                       if (pid) assignPlayerToSlot(slot, pid);
                     }}
                     className={[
-                      "relative group flex h-[46px] min-w-[58px] items-center justify-center rounded-2xl px-3 text-center shadow-sm ring-1 transition active:scale-[0.99]",
+                      "relative group flex h-[40px] min-w-[50px] items-center justify-center rounded-2xl px-2 text-center shadow-sm ring-1 transition active:scale-[0.99]",
                       "bg-white/10 text-emerald-50 ring-white/12",
                       isDrop ? "ring-emerald-200 ring-offset-2 ring-offset-emerald-950" : "",
                       isActive ? "ring-emerald-200 bg-emerald-200/15" : "",
@@ -159,15 +192,8 @@ export default function LineupPitch(props: {
                   >
                     {selected ? (
                       <div className="relative grid place-items-center">
-                        <div
-                          className={[
-                            "grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br text-[11px] font-black text-emerald-950 ring-1 ring-white/16",
-                            avatarTone(selected.name),
-                          ].join(" ")}
-                        >
-                          {initials(selected.name)}
-                        </div>
-                        <div className="mt-1 text-[10px] font-black tracking-wide text-emerald-50/90">{slot}</div>
+                        <PlayerAvatar player={selected} size="md" />
+                        <div className="mt-0.5 text-[9px] font-black tracking-wide text-emerald-50/90">{slot}</div>
                         <span className="sr-only">{selected.name}</span>
                       </div>
                     ) : (
@@ -180,7 +206,7 @@ export default function LineupPitch(props: {
           ))}
         </div>
 
-        <div className="relative mt-4 flex items-center justify-between rounded-2xl bg-white/8 px-3 py-2 ring-1 ring-white/10">
+        <div className="relative mt-2 flex items-center justify-between rounded-2xl bg-white/8 px-3 py-1.5 ring-1 ring-white/10">
           <div className="text-[11px] font-semibold text-emerald-50/90">
             {activeSlot ? `已激活 ${activeSlot} · 点备战席球员上阵` : "先点位，再点备战席 / 可拖拽上阵"}
           </div>
@@ -193,12 +219,12 @@ export default function LineupPitch(props: {
         </div>
       </div>
 
-      <div className="mt-3 rounded-2xl bg-white/8 p-3 ring-1 ring-white/10">
+      <div className="mt-2 flex min-h-0 flex-1 flex-col rounded-2xl bg-white/8 p-2.5 ring-1 ring-white/10">
         <div className="flex items-center justify-between gap-3">
           <div className="text-sm font-semibold text-emerald-50">备战席</div>
           <div className="text-[11px] font-semibold text-emerald-100/75">{activeSlot ? "点球员上阵" : "点选或拖动"}</div>
         </div>
-        <div className="mt-2 grid grid-cols-3 gap-2">
+        <div className="scrollbar-none mt-2 grid min-h-0 flex-1 grid-cols-3 gap-1.5 overflow-y-auto">
           {props.players.filter((p) => !usedIds.has(p.id)).map((p) => {
             const picked = pickedPlayerId === p.id;
             return (
@@ -254,17 +280,18 @@ export default function LineupPitch(props: {
                   setDropSlot(null);
                 }}
                 className={[
-                  "flex touch-none select-none items-center gap-2 rounded-2xl px-2.5 py-2 text-left text-[11px] font-semibold ring-1 transition active:scale-[0.99]",
+                  "flex touch-none select-none items-center gap-1.5 rounded-2xl px-2 py-1.5 text-left text-[10px] font-semibold ring-1 transition active:scale-[0.99]",
                   "bg-white/10 text-emerald-50 ring-white/12",
                   picked ? "ring-emerald-200 bg-emerald-200/15" : "",
                 ].join(" ")}
               >
-                <div className={["grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-[11px] font-black text-emerald-950 ring-1 ring-white/16", avatarTone(p.name)].join(" ")}>
-                  {initials(p.name)}
-                </div>
+                <PlayerAvatar player={p} size="md" />
                 <div className="min-w-0">
                   <div className="truncate">{p.name}</div>
-                  <div className="mt-0.5 text-[10px] font-black tracking-wide text-emerald-100/70">{p.position}</div>
+                  <div className="mt-0.5 truncate text-[9px] font-black tracking-wide text-emerald-100/70">
+                    {p.position}
+                    {p.clubName ? ` · ${p.clubName}` : ""}
+                  </div>
                 </div>
               </button>
             );
@@ -277,9 +304,7 @@ export default function LineupPitch(props: {
           className="pointer-events-none fixed left-0 top-0 z-[60] -translate-x-1/2 -translate-y-1/2"
           style={{ transform: `translate(${dragging.x}px, ${dragging.y}px)` }}
         >
-          <div className={["grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br text-xs font-black text-emerald-950 shadow-lg ring-1 ring-white/20", avatarTone(playersById.get(dragging.id)?.name ?? "A")].join(" ")}>
-            {initials(playersById.get(dragging.id)?.name ?? "")}
-          </div>
+          {playersById.get(dragging.id) ? <PlayerAvatar player={playersById.get(dragging.id)!} size="lg" /> : null}
         </div>
       ) : null}
     </div>

@@ -10,6 +10,9 @@ export async function createMatchPosterDataUrl(args: {
   awayScore: number;
   homeStarName: string;
   awayStarName: string;
+  tacticName: string;
+  slogan?: string;
+  heroImage?: HTMLImageElement | null;
 }) {
   const w = 1080;
   const h = 1350;
@@ -19,53 +22,127 @@ export async function createMatchPosterDataUrl(args: {
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
 
-  drawBackground(ctx, w, h);
+  const homeWin = args.homeScore > args.awayScore;
+  const draw = args.homeScore === args.awayScore;
+  const slogan = args.slogan?.trim() || posterSlogan(args.homeName, args.awayName, args.homeScore, args.awayScore, args.tacticName);
+  const hero = args.heroImage ?? (await preloadMatchPosterVisual(args.homeName, args.awayName));
+
+  if (hero) {
+    drawCoverImage(ctx, hero, 0, 0, w, h);
+    drawPosterOverlay(ctx, w, h, homeWin ? "home" : draw ? "draw" : "away");
+  } else {
+    drawBackground(ctx, w, h);
+  }
 
   ctx.fillStyle = "rgba(255,255,255,0.95)";
-  ctx.font = "700 54px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
-  ctx.fillText("World Cup Special", 72, 128);
+  ctx.font = "900 44px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
+  ctx.fillText("World Cup Prediction", 72, 112);
 
   ctx.fillStyle = "rgba(255,255,255,0.82)";
-  ctx.font = "500 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
-  ctx.fillText(args.round.name, 72, 176);
+  ctx.font = "600 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
+  ctx.fillText(`${args.round.name} · ${args.tacticName}`, 72, 158);
 
-  ctx.fillStyle = "rgba(255,255,255,0.18)";
-  ctx.fillRect(72, 236, w - 144, 2);
+  ctx.fillStyle = "rgba(255,255,255,0.22)";
+  ctx.fillRect(72, 204, w - 144, 2);
 
-  ctx.font = "700 92px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
+  ctx.fillStyle = "rgba(255,255,255,0.97)";
+  ctx.font = "900 76px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
+  drawWrappedCenteredText(ctx, slogan, w / 2, 318, w - 150, 82, 2);
+
+  ctx.font = "900 128px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
   ctx.fillStyle = "rgba(255,255,255,0.95)";
-  ctx.fillText(`${args.homeScore}`, 420, 518);
-  ctx.fillText(`${args.awayScore}`, 596, 518);
+  ctx.fillText(`${args.homeScore}`, 408, 586);
+  ctx.fillText(`${args.awayScore}`, 604, 586);
 
   ctx.fillStyle = "rgba(255,255,255,0.5)";
-  ctx.font = "700 46px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
-  ctx.fillText("-", 525, 510);
+  ctx.font = "900 54px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
+  ctx.fillText("-", 528, 572);
 
-  ctx.font = "700 110px -apple-system, BlinkMacSystemFont, 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif";
-  ctx.fillText(args.homeFlag, 126, 520);
-  ctx.fillText(args.awayFlag, 834, 520);
+  ctx.font = "700 86px -apple-system, BlinkMacSystemFont, 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif";
+  ctx.fillText(args.homeFlag, 118, 582);
+  ctx.fillText(args.awayFlag, 850, 582);
 
-  ctx.font = "700 40px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
+  ctx.font = "800 36px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
   ctx.fillStyle = "rgba(255,255,255,0.92)";
-  drawCenteredText(ctx, args.homeName, 210, 610, 420);
-  drawCenteredText(ctx, args.awayName, 870, 610, 420);
+  drawCenteredText(ctx, args.homeName, 210, 650, 420);
+  drawCenteredText(ctx, args.awayName, 870, 650, 420);
 
-  const portraitY = 860;
-  const r = 132;
-  const homePortraitX = 278;
-  const awayPortraitX = 802;
+  if (!hero) {
+    drawConflictBand(ctx, w, 930, homeWin ? "home" : draw ? "draw" : "away");
+    drawTeamCrest(ctx, 318, 930, args.homeFlag, args.homeName, homeWin || draw);
+    drawTeamCrest(ctx, 762, 930, args.awayFlag, args.awayName, !homeWin || draw);
+  }
 
-  const homeImg = await tryLoadImage(starImageUrl(args.homeName), 9000);
-  const awayImg = await tryLoadImage(starImageUrl(args.awayName), 9000);
-
-  drawPortrait(ctx, homePortraitX, portraitY, r, homeImg, args.homeStarName);
-  drawPortrait(ctx, awayPortraitX, portraitY, r, awayImg, args.awayStarName);
+  ctx.fillStyle = "rgba(255,255,255,0.9)";
+  ctx.font = "800 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
+  drawPillText(ctx, `${args.round.name} · ${args.tacticName}`, w / 2, 1174);
+  drawCenteredText(ctx, draw ? "平局拉扯" : homeWin ? `${args.homeName} 压制 ${args.awayName}` : `${args.awayName} 反击 ${args.homeName}`, w / 2, 1230, w - 160);
 
   ctx.fillStyle = "rgba(255,255,255,0.55)";
   ctx.font = "600 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
-  drawCenteredText(ctx, "由 seekeeAI 生成", w / 2, 1232, w - 144);
+  drawCenteredText(ctx, "由 seekeeAI 生成", w / 2, 1300, w - 144);
 
   return canvas.toDataURL("image/png");
+}
+
+function drawCoverImage(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, w: number, h: number) {
+  const scale = Math.max(w / img.width, h / img.height);
+  const sw = w / scale;
+  const sh = h / scale;
+  const sx = (img.width - sw) / 2;
+  const sy = (img.height - sh) / 2;
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+}
+
+function drawPosterOverlay(ctx: CanvasRenderingContext2D, w: number, h: number, winner: "home" | "away" | "draw") {
+  const dark = ctx.createLinearGradient(0, 0, 0, h);
+  dark.addColorStop(0, "rgba(0,0,0,0.58)");
+  dark.addColorStop(0.28, "rgba(0,0,0,0.26)");
+  dark.addColorStop(0.66, "rgba(0,0,0,0.2)");
+  dark.addColorStop(1, "rgba(0,0,0,0.78)");
+  ctx.fillStyle = dark;
+  ctx.fillRect(0, 0, w, h);
+
+  const accent = winner === "home" ? "rgba(16,185,129,0.2)" : winner === "away" ? "rgba(244,63,94,0.2)" : "rgba(56,189,248,0.18)";
+  const g = ctx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, accent);
+  g.addColorStop(0.48, "rgba(255,255,255,0)");
+  g.addColorStop(1, "rgba(0,0,0,0.4)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+}
+
+function drawPillText(ctx: CanvasRenderingContext2D, text: string, cx: number, cy: number) {
+  ctx.font = "800 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
+  const width = Math.min(ctx.measureText(text).width + 56, 820);
+  ctx.fillStyle = "rgba(0,0,0,0.42)";
+  roundedRect(ctx, cx - width / 2, cy - 28, width, 52, 26);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.26)";
+  ctx.lineWidth = 2;
+  roundedRect(ctx, cx - width / 2, cy - 28, width, 52, 26);
+  ctx.stroke();
+  ctx.fillStyle = "rgba(255,255,255,0.92)";
+  drawCenteredText(ctx, text, cx, cy + 10, width - 44);
+}
+
+function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function posterSlogan(homeName: string, awayName: string, homeScore: number, awayScore: number, tacticName: string) {
+  if (homeScore === awayScore) return `${tacticName}对上硬碰硬，${homeName}与${awayName}谁也不让`;
+  const winner = homeScore > awayScore ? homeName : awayName;
+  const loser = homeScore > awayScore ? awayName : homeName;
+  const gap = Math.abs(homeScore - awayScore);
+  if (gap >= 2) return `${winner}打出${tacticName}，把${loser}压进危险区`;
+  return `${winner}靠${tacticName}抢下一线生机`;
 }
 
 function drawBackground(ctx: CanvasRenderingContext2D, w: number, h: number) {
@@ -105,13 +182,53 @@ function drawCenteredText(ctx: CanvasRenderingContext2D, text: string, cx: numbe
   ctx.fillText(finalText, cx - w / 2, y);
 }
 
-function starImageUrl(countryName: string) {
-  const prompt =
-    `photorealistic studio portrait of a professional football player, ` +
-    `wearing the ${countryName} national team jersey colors, dramatic lighting, ` +
-    `shallow depth of field, ultra detailed, 85mm lens, high quality`;
-  const encoded = encodeURIComponent(prompt);
-  return `https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=${encoded}&image_size=portrait_4_3`;
+function drawWrappedCenteredText(ctx: CanvasRenderingContext2D, text: string, cx: number, y: number, maxWidth: number, lineHeight: number, maxLines: number) {
+  const chars = Array.from(text);
+  const lines: string[] = [];
+  let line = "";
+  for (const char of chars) {
+    const next = line + char;
+    if (ctx.measureText(next).width > maxWidth && line) {
+      lines.push(line);
+      line = char;
+      if (lines.length >= maxLines) break;
+    } else {
+      line = next;
+    }
+  }
+  if (line && lines.length < maxLines) lines.push(line);
+  lines.slice(0, maxLines).forEach((item, idx) => drawCenteredText(ctx, item, cx, y + idx * lineHeight, maxWidth));
+}
+
+function drawConflictBand(ctx: CanvasRenderingContext2D, w: number, cy: number, winner: "home" | "away" | "draw") {
+  ctx.save();
+  ctx.globalAlpha = 0.34;
+  ctx.fillStyle = winner === "home" ? "#10b981" : winner === "away" ? "#f43f5e" : "#38bdf8";
+  ctx.beginPath();
+  ctx.moveTo(0, cy - 245);
+  ctx.lineTo(w, cy - 120);
+  ctx.lineTo(w, cy + 230);
+  ctx.lineTo(0, cy + 110);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.globalAlpha = 0.45;
+  ctx.strokeStyle = "rgba(255,255,255,0.42)";
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.moveTo(w / 2 - 8, cy - 260);
+  ctx.lineTo(w / 2 + 8, cy + 245);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function faceoffImageUrl(homeName: string, awayName: string) {
+  const params = new URLSearchParams({ home: homeName, away: awayName });
+  return `/api/poster-visual?${params.toString()}`;
+}
+
+export function preloadMatchPosterVisual(homeName: string, awayName: string) {
+  return tryLoadImage(faceoffImageUrl(homeName, awayName), 18000);
 }
 
 function tryLoadImage(url: string, timeoutMs: number) {
@@ -131,47 +248,64 @@ function tryLoadImage(url: string, timeoutMs: number) {
   });
 }
 
-function initials(name: string) {
-  const cleaned = name.replace(/\s+/g, "");
-  return cleaned.slice(0, 2);
-}
-
-function drawPortrait(
+function drawTeamCrest(
   ctx: CanvasRenderingContext2D,
   cx: number,
   cy: number,
-  r: number,
-  img: HTMLImageElement | null,
-  label: string,
+  flag: string,
+  name: string,
+  highlighted: boolean,
 ) {
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.closePath();
-  ctx.clip();
-  if (img) {
-    ctx.drawImage(img, cx - r, cy - r, r * 2, r * 2);
-  } else {
-    const g = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-    g.addColorStop(0, "rgba(16,185,129,0.95)");
-    g.addColorStop(1, "rgba(56,189,248,0.92)");
-    ctx.fillStyle = g;
-    ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-    ctx.fillStyle = "rgba(0,0,0,0.35)";
-    ctx.font = "800 64px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
-    const t = initials(label || "AI");
-    const w = ctx.measureText(t).width;
-    ctx.fillText(t, cx - w / 2, cy + 22);
-  }
-  ctx.restore();
+  const w = 300;
+  const h = 360;
+  const x = cx - w / 2;
+  const y = cy - h / 2;
 
-  ctx.strokeStyle = "rgba(255,255,255,0.28)";
-  ctx.lineWidth = 6;
+  ctx.save();
+  const glow = ctx.createRadialGradient(cx, cy, 70, cx, cy, 250);
+  glow.addColorStop(0, highlighted ? "rgba(255,255,255,0.34)" : "rgba(255,255,255,0.1)");
+  glow.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = glow;
   ctx.beginPath();
-  ctx.arc(cx, cy, r + 2, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 250, 0, Math.PI * 2);
+  ctx.fill();
+
+  const gradient = ctx.createLinearGradient(x, y, x + w, y + h);
+  gradient.addColorStop(0, highlighted ? "rgba(255,255,255,0.24)" : "rgba(255,255,255,0.12)");
+  gradient.addColorStop(0.45, "rgba(15,118,110,0.62)");
+  gradient.addColorStop(1, "rgba(2,6,23,0.82)");
+  ctx.fillStyle = gradient;
+  ctx.beginPath();
+  ctx.moveTo(cx, y);
+  ctx.lineTo(x + w - 34, y + 62);
+  ctx.lineTo(x + w - 66, y + h - 84);
+  ctx.quadraticCurveTo(cx, y + h + 22, x + 66, y + h - 84);
+  ctx.lineTo(x + 34, y + 62);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = highlighted ? "rgba(255,255,255,0.86)" : "rgba(255,255,255,0.34)";
+  ctx.lineWidth = highlighted ? 8 : 5;
   ctx.stroke();
 
+  ctx.globalAlpha = 0.16;
+  ctx.strokeStyle = "rgba(255,255,255,0.8)";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(cx, cy + 18, 86, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  ctx.font = "800 118px 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif";
+  const flagWidth = ctx.measureText(flag).width;
+  ctx.fillText(flag, cx - flagWidth / 2, cy - 14);
+
   ctx.fillStyle = "rgba(255,255,255,0.92)";
-  ctx.font = "700 32px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
-  drawCenteredText(ctx, label, cx, cy + r + 54, 360);
+  ctx.font = "900 38px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
+  drawCenteredText(ctx, name, cx, cy + 106, 240);
+
+  ctx.fillStyle = "rgba(255,255,255,0.56)";
+  ctx.font = "800 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
+  drawCenteredText(ctx, "国家队", cx, cy + 148, 220);
+  ctx.restore();
 }
